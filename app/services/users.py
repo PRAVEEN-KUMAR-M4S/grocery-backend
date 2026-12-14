@@ -7,8 +7,10 @@ from datetime import datetime, timezone
 from app.core.passwords import hash_password
 
 TABLE = "users"
-AUTH_COLUMNS = "id, email, full_name, created_at, updated_at, password_hash"
-PUBLIC_COLUMNS = "id, email, full_name, created_at, updated_at"
+AUTH_COLUMNS = (
+    "id, email, full_name, created_at, updated_at, password_hash, is_admin"
+)
+PUBLIC_COLUMNS = "id, email, full_name, created_at, updated_at, is_admin"
 
 
 class UserExists(Exception):

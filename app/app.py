@@ -2,11 +2,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import auth
+from app.routers import auth, cart, orders, payments, products
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Authentication backend API",
+    description=(
+        "Grocery backend API: authentication, product catalog, cart, orders "
+        "and payments"
+    ),
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc"
@@ -21,12 +24,16 @@ app.add_middleware(
 )
 
 app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
+app.include_router(products.router, prefix=settings.API_V1_PREFIX)
+app.include_router(cart.router, prefix=settings.API_V1_PREFIX)
+app.include_router(orders.router, prefix=settings.API_V1_PREFIX)
+app.include_router(payments.router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/")
 async def root():
     return {
-        "message": "Authentication API",
+        "message": "Grocery API",
         "status": "running"
     }
 

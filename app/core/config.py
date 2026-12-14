@@ -15,6 +15,15 @@ class Settings(BaseSettings):
     # Local SQLite database. Relative paths are resolved from the project directory.
     SQLITE_DB_PATH: str = "data/auth.db"
 
+    # Razorpay. Empty keys keep the app running but payment creation returns 503.
+    # The key secret stays on the server; never send it to Flutter.
+    RAZORPAY_KEY_ID: str = ""
+    RAZORPAY_KEY_SECRET: str = ""
+    RAZORPAY_BASE_URL: str = "https://api.razorpay.com/v1"
+    RAZORPAY_CURRENCY: str = "INR"
+    # Separate secret from the Razorpay dashboard webhook settings.
+    RAZORPAY_WEBHOOK_SECRET: str = ""
+
     # Our own auth. JWT_SECRET is required: no default, so a missing secret fails
     # loudly at startup instead of signing tokens with a guessable key.
     JWT_SECRET: str = ""

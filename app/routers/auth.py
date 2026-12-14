@@ -49,6 +49,7 @@ def _user_out(row: dict) -> UserOut:
         id=str(row["id"]),
         email=row.get("email"),
         full_name=row.get("full_name"),
+        is_admin=bool(row.get("is_admin")),
         created_at=row.get("created_at"),
     )
 

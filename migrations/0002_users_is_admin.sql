@@ -1,0 +1,5 @@
+-- Only admins may add, update or delete products.
+ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0
+    CHECK (is_admin IN (0, 1));
+
+CREATE INDEX IF NOT EXISTS users_admin_idx ON users(is_admin);
